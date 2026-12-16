@@ -33,8 +33,7 @@ npmin() {
         "@k03mad/dns-leak"
         "@k03mad/ip2geo"
         "@k03mad/nodejs-versions"
-        "@playwright/cli:skip_termux"
-        "ketch-cli:skip_termux"
+        "@playwright/cli"
         "npm-check-updates"
         "npm-check"
     )
