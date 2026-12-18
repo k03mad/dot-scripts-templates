@@ -1,12 +1,5 @@
 zshup() {
-    SKIP_CHPWD=true
-    START_PWD=${PWD}
-
-    cd "${DOT_FOLDER_ZSH}" || exit
-    git pull
-    cd "${START_PWD}" || exit
-
-    unset SKIP_CHPWD
+    git -C "${DOT_FOLDER_ZSH}" pull
 }
 
 zshin() {
@@ -32,13 +25,12 @@ zshin() {
 
     for i in "${plugins[@]}"
     do
-        githubUrl="https://github.com/$(echo "$i" | cut -d ":" -f 1).git"
-        clonePath="$(echo "$i" | cut -d ":" -f 2)"
+        githubUrl="https://github.com/${i%%:*}.git"
 
-        if [[ "${clonePath}" =~ "/" ]]; then
-            git clone --depth=1 "$githubUrl"
+        if [[ $i == *:* ]]; then
+            git clone --depth=1 "$githubUrl" "${i#*:}"
         else
-            git clone --depth=1 "$githubUrl" "$clonePath"
+            git clone --depth=1 "$githubUrl"
         fi
     done
 

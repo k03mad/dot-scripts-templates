@@ -9,17 +9,17 @@ alias act="arc checkout trunk"
 
 ac() {
     as
-    arc commit -m "$(echo "$@")"
+    arc commit -m "$*"
 }
 
 asm() {
     as
-    arc submit -m "$(echo "$@")"
+    arc submit -m "$*"
 }
 
 apr() {
     as
-    arc pr create --push -m "$(echo "$@")"
+    arc pr create --push -m "$*"
 }
 
 ach() {

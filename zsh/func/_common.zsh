@@ -36,8 +36,7 @@ tldr() {
 ipi() {
     curl -s "https://ipinfo.io/widget/demo/${1:-$(curl -s https://ipecho.net/plain)}" \
         -H 'referer: https://ipinfo.io/' \
-        | jq '.data' \
-        | jq --arg delim '.' 'reduce (tostream|select(length==2)) as $i ({};.[[$i[0][]|tostring]|join($delim)] = $i[1])'
+        | jq --arg delim '.' '.data | reduce (tostream|select(length==2)) as $i ({};.[[$i[0][]|tostring]|join($delim)] = $i[1])'
 }
 
 promdel() {

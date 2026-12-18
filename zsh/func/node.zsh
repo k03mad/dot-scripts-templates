@@ -38,9 +38,6 @@ npmin() {
         "npm-check"
     )
 
-    [[ -n ${TERMUX_VERSION} ]] && npmTools=(${npmTools:#*:skip_termux})
-    npmTools=(${npmTools%:skip_termux})
-
     npm i "${npmTools[@]}" -g --dangerously-allow-all-scripts
     npm ls -g --depth=0
 }
